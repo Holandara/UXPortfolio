@@ -166,7 +166,7 @@ export class SanityService {
           })
           .join('');
 
-        if (!content.trim()) return '';
+        if (!content.trim()) return '<p class="article-spacer">&nbsp;</p>';
 
         switch (block.style) {
           case 'h2':         return `<h2>${content}</h2>`;

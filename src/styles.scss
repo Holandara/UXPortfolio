@@ -164,6 +164,13 @@
     }
   }
 
+  /* ── Parágrafo vazio (espaço em branco intencional) ────── */
+  .article-spacer {
+    height: 1rem;
+    margin: 0 !important;
+    user-select: none;
+  }
+
   /* ── Divisores ─────────────────────────────────────────── */
   .article-divider {
     margin: 2.5rem 0;
