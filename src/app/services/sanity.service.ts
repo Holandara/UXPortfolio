@@ -99,6 +99,15 @@ export class SanityService {
     return this.http.post<{ success: boolean }>('/.netlify/functions/like-article', { articleId });
   }
 
+  getTutorialLikes(slug: string): Observable<number> {
+    const query = `coalesce(*[_type == "tutorialLikes" && slug == $slug][0].likes, 0)`;
+    return from(this.client.fetch<number>(query, { slug }));
+  }
+
+  likeTutorial(tutorialSlug: string): Observable<{ success: boolean }> {
+    return this.http.post<{ success: boolean }>('/.netlify/functions/like-article', { tutorialSlug });
+  }
+
   submitComment(articleSlug: string, name: string, content: string): Observable<{ success: boolean }> {
     return this.http.post<{ success: boolean }>('/.netlify/functions/add-comment', {
       articleSlug,

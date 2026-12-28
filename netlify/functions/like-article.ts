@@ -14,7 +14,23 @@ export const handler = async (event: any) => {
   }
 
   try {
-    const { articleId } = JSON.parse(event.body || '{}');
+    const { articleId, tutorialSlug } = JSON.parse(event.body || '{}');
+
+    // Tutoriais não são documentos do Sanity: cada um ganha um registro só para as curtidas.
+    if (typeof tutorialSlug === 'string' && /^[a-z0-9-]{1,80}$/.test(tutorialSlug)) {
+      const _id = `tutorial-likes-${tutorialSlug}`;
+      await client
+        .transaction()
+        .createIfNotExists({ _id, _type: 'tutorialLikes', slug: tutorialSlug, likes: 0 })
+        .patch(_id, (patch) => patch.inc({ likes: 1 }))
+        .commit();
+
+      return {
+        statusCode: 200,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ success: true }),
+      };
+    }
 
     if (!articleId || typeof articleId !== 'string') {
       return { statusCode: 400, body: JSON.stringify({ error: 'Missing articleId' }) };

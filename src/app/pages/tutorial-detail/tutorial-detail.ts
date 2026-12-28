@@ -3,6 +3,7 @@ import { DomSanitizer, SafeResourceUrl, Title } from '@angular/platform-browser'
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { LucideAngularModule } from 'lucide-angular';
 import { CodeFileComponent } from '../../components/code-file/code-file';
+import { TutorialFeedbackComponent } from '../../components/tutorial-feedback/tutorial-feedback';
 import { TutorialTagsComponent } from '../../components/tutorial-tags/tutorial-tags';
 import { TUTORIALS } from '../../data/tutorials-data';
 import { tutorialsRoot } from '../../site';
@@ -11,7 +12,7 @@ import { tutorialsRoot } from '../../site';
   selector: 'app-tutorial-detail',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, LucideAngularModule, CodeFileComponent, TutorialTagsComponent],
+  imports: [RouterLink, LucideAngularModule, CodeFileComponent, TutorialFeedbackComponent, TutorialTagsComponent],
   templateUrl: './tutorial-detail.html',
 })
 export class TutorialDetailPageComponent {

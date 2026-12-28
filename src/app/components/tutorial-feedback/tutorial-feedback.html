@@ -1,0 +1,74 @@
+<section class="mt-20 pt-10 border-t border-black/10 max-w-2xl" aria-labelledby="comentarios">
+  <div class="flex flex-wrap items-center gap-4 mb-12">
+    <button
+      type="button"
+      (click)="like()"
+      [disabled]="liked()"
+      class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-black/20 bg-white text-sm font-semibold enabled:hover:bg-lemon-cream transition-colors"
+    >
+      <lucide-icon name="heart" [size]="18" [class]="liked() ? 'text-raspberry-rose' : ''"></lucide-icon>
+      {{ liked() ? 'Você curtiu' : 'Curtir este tutorial' }}
+    </button>
+    @if (likes() > 0) {
+      <span class="text-sm text-[#57534E]">{{ likes() }} {{ likes() === 1 ? 'curtida' : 'curtidas' }}</span>
+    }
+    <span role="status" class="text-sm text-[#57534E]">
+      {{ likeFailed() ? 'Não foi possível curtir agora. Tente de novo.' : '' }}
+    </span>
+  </div>
+
+  <h2 id="comentarios" class="font-display text-2xl font-bold mb-6">Comentários</h2>
+
+  @if (comments().length) {
+    <ul class="list-none p-0 m-0 mb-10 space-y-6">
+      @for (comment of comments(); track comment._id) {
+        <li>
+          <p class="text-sm">
+            <span class="font-semibold">{{ comment.name }}</span>
+            <span class="text-[#57534E] ml-2">{{ comment._createdAt | date: 'dd/MM/yyyy' }}</span>
+          </p>
+          <p class="text-[#44403C] leading-relaxed whitespace-pre-line break-words mt-1">{{ comment.content }}</p>
+        </li>
+      }
+    </ul>
+  }
+
+  @if (commentStatus() !== 'sent') {
+    <form [formGroup]="form" (ngSubmit)="submit()" class="space-y-5">
+      <p class="text-[#57534E]">Ficou com dúvida ou montou o seu? Conte aqui. O comentário aparece depois de aprovado.</p>
+      <div>
+        <label for="comment-name" class="block text-sm font-semibold mb-2">Seu nome</label>
+        <input
+          id="comment-name"
+          formControlName="name"
+          type="text"
+          autocomplete="name"
+          maxlength="100"
+          class="w-full bg-white border border-black/20 rounded-lg px-4 py-3"
+        />
+      </div>
+      <div>
+        <label for="comment-content" class="block text-sm font-semibold mb-2">Comentário</label>
+        <textarea
+          id="comment-content"
+          formControlName="content"
+          rows="4"
+          maxlength="1000"
+          class="w-full bg-white border border-black/20 rounded-lg px-4 py-3"
+        ></textarea>
+      </div>
+      <button
+        type="submit"
+        [disabled]="form.invalid || commentStatus() === 'sending'"
+        class="px-5 py-2.5 rounded-lg bg-raspberry-rose text-dark text-sm font-semibold enabled:hover:bg-lemon-cream transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+      >{{ commentStatus() === 'sending' ? 'Enviando...' : 'Enviar comentário' }}</button>
+    </form>
+  }
+  <p role="status" class="mt-4 text-[#44403C]">
+    @if (commentStatus() === 'sent') {
+      Comentário enviado! Ele aparece aqui depois de aprovado.
+    } @else if (commentStatus() === 'failed') {
+      Não foi possível enviar. Seu texto continua aqui: tente de novo daqui a pouco.
+    }
+  </p>
+</section>
