@@ -21,10 +21,10 @@
 
 <!-- Article -->
 @if (!loading() && article()) {
-  <article class="min-h-screen bg-[#FAF9F7] text-[#1C1917]">
+  <article class="min-h-screen bg-[#FAF9F7] text-[#1C1917] pt-16">
 
-    <!-- Top bar -->
-    <div class="fixed top-[2px] left-0 right-0 z-50 bg-[#FAF9F7]/92 backdrop-blur-md border-b border-black/6">
+    <!-- Voltar e curtir: fica abaixo do menu do site, que é fixo no topo -->
+    <div class="border-b border-black/10">
       <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
         <a
           routerLink="/artigos"
@@ -54,7 +54,7 @@
 
     <!-- Cover image -->
     @if (article()!.coverImage?.url) {
-      <div class="w-full h-[45vh] md:h-[55vh] overflow-hidden pt-14">
+      <div class="w-full h-[45vh] md:h-[55vh] overflow-hidden">
         <img
           [src]="article()!.coverImage!.url + '?w=1200&auto=format'"
           [alt]="article()!.coverImage!.alt ?? article()!.title"
@@ -69,7 +69,7 @@
     }
 
     <!-- Content area -->
-    <div class="max-w-2xl mx-auto px-6 py-12" [class.pt-28]="!article()!.coverImage?.url">
+    <div class="max-w-2xl mx-auto px-6 py-12">
 
       <!-- Article header -->
       <header class="mb-10">
