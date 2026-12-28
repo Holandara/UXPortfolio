@@ -1,0 +1,41 @@
+<main class="min-h-screen bg-[#FAF9F7] text-[#1C1917]">
+
+  <header class="border-b border-black/10 pt-28 pb-12">
+    <div class="max-w-5xl mx-auto px-6">
+      <h1 class="font-display text-5xl md:text-6xl font-bold mb-4">Tutoriais</h1>
+      <p class="text-[#57534E] text-lg max-w-lg">
+        Projetos meus explicados passo a passo, com a lista de materiais e os arquivos para baixar.
+      </p>
+    </div>
+  </header>
+
+  <div class="max-w-5xl mx-auto px-6 py-16">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+      @for (tutorial of tutorials; track tutorial.slug) {
+        <a [routerLink]="[root, tutorial.slug]" class="group flex flex-col no-underline text-inherit">
+          <div class="aspect-[4/3] overflow-hidden rounded-lg bg-[#EDE9E3] mb-4 flex items-center justify-center">
+            @if (tutorial.cover; as cover) {
+              <img
+                [src]="cover.src"
+                [alt]="cover.alt"
+                loading="lazy"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            } @else {
+              <lucide-icon name="brush" [size]="32" class="text-[#A8A29E]"></lucide-icon>
+            }
+          </div>
+          <h2 class="font-display text-xl font-semibold mb-2 group-hover:underline underline-offset-4">
+            {{ tutorial.title }}
+          </h2>
+          <p class="text-[#57534E] text-sm leading-relaxed mb-3 line-clamp-3">{{ tutorial.summary }}</p>
+          <app-tutorial-tags [tutorial]="tutorial" class="mt-auto" />
+        </a>
+      } @empty {
+        <p class="col-span-full text-center py-24 text-[#57534E] text-lg">
+          O primeiro tutorial está a caminho.
+        </p>
+      }
+    </div>
+  </div>
+</main>

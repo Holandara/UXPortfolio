@@ -74,7 +74,7 @@
     <div class="md:hidden bg-dark border-t border-white/10 px-6 py-6 flex flex-col gap-4">
       @for (link of navLinks; track link.id) {
         <button
-          (click)="scrollTo(link.id)"
+          (click)="handleNavClick(link)"
           class="text-left text-white text-base font-medium tracking-widest uppercase bg-transparent border-0 cursor-pointer hover:text-raspberry-rose transition-colors"
         >
           {{ link.label }}

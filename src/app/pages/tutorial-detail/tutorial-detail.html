@@ -1,0 +1,176 @@
+<main class="min-h-screen bg-[#FAF9F7] text-[#1C1917] pt-28 pb-24">
+  <div class="max-w-5xl mx-auto px-6">
+
+    <a [routerLink]="root" class="inline-flex items-center gap-2 text-sm text-[#57534E] hover:text-[#1C1917] mb-8">
+      <lucide-icon name="arrow-left" [size]="16"></lucide-icon>
+      Todos os tutoriais
+    </a>
+
+    @if (tutorial; as t) {
+      <header class="max-w-3xl mb-10">
+        <h1 class="font-display text-4xl md:text-5xl font-bold mb-5">{{ t.title }}</h1>
+        <p class="text-lg text-[#57534E] leading-relaxed mb-5">{{ t.summary }}</p>
+        <app-tutorial-tags [tutorial]="t" />
+      </header>
+
+      <!-- Resultado: vídeo ou, na falta dele, a capa -->
+      @if (t.video; as video) {
+        <div
+          class="mb-16 rounded-lg overflow-hidden bg-dark"
+          [class]="video.vertical ? 'aspect-[9/16] max-w-sm mx-auto' : 'aspect-video'"
+        >
+          @if (youtubeUrl) {
+            <iframe
+              [src]="youtubeUrl"
+              [title]="video.title"
+              class="w-full h-full border-0"
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="encrypted-media; picture-in-picture; fullscreen"
+              allowfullscreen
+            ></iframe>
+          } @else {
+            <video
+              [src]="videoFile"
+              [attr.aria-label]="video.title"
+              [attr.poster]="t.cover?.src"
+              class="w-full h-full object-contain"
+              controls
+              playsinline
+              preload="metadata"
+            ></video>
+          }
+        </div>
+      } @else if (t.cover) {
+        <img [src]="t.cover.src" [alt]="t.cover.alt" class="w-full max-h-[70vh] object-cover rounded-lg mb-16" />
+      }
+
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-14 items-start">
+
+        <!-- Materiais -->
+        <section class="lg:col-span-2 lg:order-2" aria-labelledby="materiais">
+          <h2 id="materiais" class="font-display text-2xl font-bold mb-4">Materiais</h2>
+          <ul class="list-none p-0 m-0 border-t border-black/10">
+            @for (material of t.materials; track $index) {
+              <li class="py-4 border-b border-black/10">
+                <p class="font-medium">
+                  {{ material.name }}
+                  @if (material.quantity) {
+                    <span class="font-normal text-[#57534E]">({{ material.quantity }})</span>
+                  }
+                  @if (material.optional) {
+                    <span class="font-normal text-[#57534E]">(opcional)</span>
+                  }
+                </p>
+                @if (material.note) {
+                  <p class="text-sm text-[#57534E] mt-1">{{ material.note }}</p>
+                }
+                @if (material.url) {
+                  <a
+                    [href]="material.url"
+                    target="_blank"
+                    [rel]="material.affiliate ? 'sponsored noopener' : 'noopener'"
+                    class="inline-flex items-center gap-2 mt-3 px-4 py-2 rounded-lg bg-raspberry-rose text-dark text-sm font-semibold no-underline hover:bg-lemon-cream transition-colors"
+                  >
+                    {{ material.store ? 'Comprar em ' + material.store : 'Comprar' }}
+                    <span class="sr-only">: {{ material.name }} (abre em nova aba)</span>
+                    <lucide-icon name="external-link" [size]="14"></lucide-icon>
+                  </a>
+                }
+              </li>
+            }
+          </ul>
+          @if (hasAffiliateLinks) {
+            <p class="text-xs text-[#57534E] leading-relaxed mt-4">
+              Alguns links são de afiliado: se você comprar por eles, posso receber uma comissão, sem custo extra para você.
+            </p>
+          }
+        </section>
+
+        <!-- Passo a passo -->
+        <section class="lg:col-span-3 lg:order-1" aria-labelledby="passos">
+          <h2 id="passos" class="font-display text-2xl font-bold mb-6">Passo a passo</h2>
+          <ol class="list-none p-0 m-0 space-y-12">
+            @for (step of t.steps; track $index) {
+              <li>
+                <h3 class="font-display text-xl font-semibold mb-3">
+                  {{ $index + 1 }}. {{ step.title }}
+                  @if (step.optional) {
+                    <span class="font-normal text-[#57534E]">(opcional)</span>
+                  }
+                </h3>
+                @if (step.text) {
+                  <p class="text-[#44403C] leading-relaxed whitespace-pre-line">{{ step.text }}</p>
+                }
+                @if (step.warning) {
+                  <p class="mt-5 p-4 rounded-lg bg-[#FEF3C7] text-[#1C1917] leading-relaxed">
+                    <strong>Atenção:</strong> {{ step.warning }}
+                  </p>
+                }
+                @if (step.image; as image) {
+                  <img [src]="image.src" [alt]="image.alt" loading="lazy" class="w-full max-w-lg rounded-lg mt-5" />
+                }
+                @if (step.items) {
+                  <ol class="list-decimal pl-6 mt-5 space-y-2 text-[#44403C] leading-relaxed">
+                    @for (item of step.items; track $index) {
+                      <li class="pl-1">{{ item }}</li>
+                    }
+                  </ol>
+                }
+                @if (step.links) {
+                  <div class="flex flex-wrap gap-3 mt-5">
+                    @for (link of step.links; track link.url) {
+                      <a
+                        [href]="link.url"
+                        [attr.download]="link.download ? '' : null"
+                        [attr.target]="link.download ? null : '_blank'"
+                        rel="noopener"
+                        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-dark text-white text-sm font-semibold no-underline hover:bg-[#44403C] transition-colors"
+                      >
+                        {{ link.label }}
+                        @if (!link.download) {
+                          <span class="sr-only">(abre em nova aba)</span>
+                          <lucide-icon name="external-link" [size]="14"></lucide-icon>
+                        }
+                      </a>
+                    }
+                  </div>
+                }
+                @if (step.files) {
+                  <div class="mt-5 space-y-3">
+                    @for (file of step.files; track file.url) {
+                      <app-code-file [file]="file" />
+                    }
+                  </div>
+                }
+                @if (step.tip) {
+                  <p class="mt-5 text-[#44403C] leading-relaxed"><strong>Dica:</strong> {{ step.tip }}</p>
+                }
+                @if (step.done) {
+                  <p class="mt-5 p-4 rounded-lg bg-[#E3EAF7] leading-relaxed">
+                    <strong>Deu certo se:</strong> {{ step.done }}
+                  </p>
+                }
+              </li>
+            }
+          </ol>
+
+          @if (t.problems) {
+            <h2 class="font-display text-2xl font-bold mt-16 mb-6">Se algo der errado</h2>
+            <dl class="m-0 space-y-6">
+              @for (item of t.problems; track item.problem) {
+                <div>
+                  <dt class="font-semibold mb-1">{{ item.problem }}</dt>
+                  <dd class="m-0 text-[#44403C] leading-relaxed">{{ item.solution }}</dd>
+                </div>
+              }
+            </dl>
+          }
+        </section>
+      </div>
+    } @else {
+      <h1 class="font-display text-4xl font-bold mb-4">Tutorial não encontrado</h1>
+      <p class="text-[#57534E]">O endereço pode ter mudado. Veja a lista completa de tutoriais.</p>
+    }
+  </div>
+</main>

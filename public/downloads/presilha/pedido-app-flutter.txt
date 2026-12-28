@@ -1,0 +1,74 @@
+Crie um app Android em Flutter que controla uma presilha de cabelo com tela, por Bluetooth Low Energy (BLE).
+Eu não sei programar: entregue o projeto completo e me explique, passo a passo, como instalar no meu celular.
+
+O PROGRAMA DA PRESILHA JÁ ESTÁ PRONTO. Não mude o protocolo abaixo.
+O código do site que já funciona com ela serve de referência: https://github.com/Holandara/presilha
+(veja src/lib/ble/, src/lib/cena.ts, src/lib/midia.ts e src/lib/video.ts)
+
+O QUE O APP PRECISA TER
+- Botão para conectar na presilha e um aviso de conectada ou desconectada.
+- Prévia animada da tela, com 240 x 135 pontos (deitada).
+- Texto de até 80 caracteres, fonte "pixel" ou "normal" e tamanho de 1 a 6.
+- Cor do texto e cor do fundo.
+- Rolagem: parado, esquerda, direita, cima ou baixo. Velocidades: 30, 60, 120 ou 200 pontos por segundo.
+- Piscar: não, texto, fundo ou tudo (500 ms aceso, 300 ms apagado).
+- Escolher uma imagem da galeria, mover, aumentar e girar.
+- Escolher o lado da cabeça (tela normal ou virada).
+- Salvar cenas no celular, abrir e apagar.
+- Mostrar a carga da bateria da presilha.
+- Botão ENVIAR com progresso e mensagens de erro claras, em português.
+- Pedir as permissões de Bluetooth do Android em tempo de execução.
+
+BLUETOOTH
+Nome do aparelho: Presilha
+Serviço:          7c1a0001-5e3b-4f6a-9d2c-1b8e4a6f0c11
+Envio (escrita):  7c1a0002-5e3b-4f6a-9d2c-1b8e4a6f0c11
+Bateria (leitura, 1 byte, 0 a 100): 7c1a0004-5e3b-4f6a-9d2c-1b8e4a6f0c11
+Resultado (leitura, 1 byte):        7c1a0005-5e3b-4f6a-9d2c-1b8e4a6f0c11
+  1 = chegou certo, 2 = chegou com defeito, 3 = sem espaço, 4 = ainda recebendo
+A presilha aceita uma conexão por vez. Peça MTU 247.
+
+COMO ENVIAR
+Todos os números são little-endian. Cada envio é uma sequência de escritas com resposta:
+1. Começo: byte 0x42 ('B') + 1 byte de tipo + 4 bytes com o tamanho total dos dados.
+   Tipos: 1 = cena, 2 = imagem, 3 = vídeo.
+   Só no vídeo, acrescente 4 bytes com o CRC32 dos dados.
+2. Dados: byte 0x44 ('D') + até 180 bytes de dados. Repita até acabar.
+3. Fim: byte 0x45 ('E').
+Depois leia o Resultado, repetindo a cada 300 ms enquanto ele for 4.
+Se houver imagem ou vídeo, envie a mídia primeiro e a cena por último.
+
+CENA (tipo 1): JSON em UTF-8, com no máximo 4096 bytes. Exemplo:
+{
+  "v": 1,
+  "flip": false,
+  "bg": "#29366F",
+  "layers": [
+    { "type": "image", "x": 10, "y": 5, "w": 80, "h": 80 },
+    { "type": "text", "value": "OLÁ!", "size": 3, "color": "#FFFFFF", "font": "pixel" }
+  ],
+  "anim": {
+    "mode": "scroll_left",
+    "speed": 60,
+    "blink": { "target": "text", "on_ms": 500, "off_ms": 300 }
+  }
+}
+- "flip": true vira a tela.
+- "font": "pixel" ou "normal".
+- "mode": "none", "scroll_left", "scroll_right", "scroll_up" ou "scroll_down".
+- "blink" só aparece quando a cena pisca. "target": "text", "bg" ou "all".
+- A camada "image" só aparece quando há imagem. Para vídeo, use { "type": "video", "x": 0, "y": 0 }.
+
+IMAGEM (tipo 2)
+2 bytes de largura + 2 bytes de altura + 2 bytes por ponto, em RGB565, linha por linha.
+Tamanho máximo: 240 x 135. O valor 0xF81F significa transparente; se uma cor real der esse valor, use 0xF81E.
+
+VÍDEO (tipo 3), opcional: só faça depois que texto e imagem estiverem funcionando
+"VID1" (4 bytes ASCII) + 2 bytes com os milissegundos por quadro (100) + 2 bytes com o total de quadros.
+Depois, para cada quadro: 4 bytes com o tamanho + um JPEG já no tamanho em que aparece na tela,
+com largura e altura múltiplas de 16.
+Use só os primeiros 5 segundos, com até 20.000 bytes por quadro e 1.000.000 bytes no total.
+A presilha guarda uma imagem ou um vídeo por vez, nunca os dois.
+CRC32 padrão (polinômio 0xEDB88320), o mesmo do ZIP.
+
+Teste em um celular Android de verdade, porque o emulador não tem Bluetooth.
