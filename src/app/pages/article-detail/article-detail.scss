@@ -1,0 +1,166 @@
+:host {
+  display: block;
+}
+
+// O texto do artigo vem do Sanity por innerHTML, fora do alcance dos estilos
+// normais do componente. Por isso o ::ng-deep, sempre preso a .article-body.
+.article-body {
+  font-family: 'Lora', Georgia, 'Times New Roman', serif;
+}
+
+.article-body ::ng-deep {
+  p {
+    margin-bottom: 1.75rem;
+    line-height: 1.85;
+    color: rgba(28, 25, 23, 0.82);
+  }
+
+  h2,
+  h3,
+  h4 {
+    font-family: inherit;
+    color: #1c1917;
+  }
+
+  h2 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-top: 3rem;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+
+  h3 {
+    font-size: 1.35rem;
+    font-weight: 600;
+    margin-top: 2.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  h4 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-top: 2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  blockquote {
+    border-left: 3px solid #f2619c;
+    margin: 2rem 0;
+    padding: 0.5rem 0 0.5rem 1.5rem;
+    font-size: 1.15rem;
+    font-style: italic;
+    color: rgba(28, 25, 23, 0.7);
+  }
+
+  strong {
+    color: #1c1917;
+    font-weight: 700;
+  }
+
+  code {
+    font-family: ui-monospace, 'Cascadia Code', monospace;
+    background: rgba(0, 0, 0, 0.06);
+    border-radius: 4px;
+    padding: 0.15em 0.4em;
+    font-size: 0.875em;
+    color: #7c3aed;
+  }
+
+  a {
+    color: #c4436f;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    &:hover {
+      color: #1c1917;
+    }
+  }
+
+  .article-figure {
+    margin: 2.5rem 0;
+
+    img {
+      width: 100%;
+      border-radius: 8px;
+      max-height: 520px;
+      object-fit: cover;
+    }
+
+    figcaption {
+      text-align: center;
+      font-size: 0.875rem;
+      font-style: italic;
+      color: #57534e;
+      margin-top: 0.75rem;
+    }
+  }
+
+  // Parágrafo vazio no Sanity: espaço em branco intencional
+  .article-spacer {
+    height: 1rem;
+    margin: 0;
+    user-select: none;
+  }
+
+  .article-divider {
+    margin: 2.5rem 0;
+    border: none;
+  }
+
+  .article-divider--line {
+    height: 1px;
+    background-color: rgba(28, 25, 23, 0.12);
+  }
+
+  .article-divider--ornamental {
+    text-align: center;
+    color: rgba(28, 25, 23, 0.25);
+    line-height: 1;
+  }
+
+  .article-divider--space {
+    height: 2rem;
+  }
+
+  // Citação destacada
+  .pull-quote {
+    margin: 2.5rem 0;
+    padding: 2rem;
+    background: rgba(242, 97, 156, 0.05);
+    border-left: 4px solid #f2619c;
+    border-radius: 4px;
+  }
+
+  .pull-quote .pull-quote__text {
+    font-size: 1.2rem;
+    font-weight: 500;
+    line-height: 1.7;
+    margin-bottom: 0.75rem;
+  }
+
+  .pull-quote__author {
+    display: block;
+    font-style: normal;
+    font-size: 0.875rem;
+    color: #57534e;
+  }
+
+  .pull-quote__source {
+    font-style: italic;
+  }
+
+  .article-highlight {
+    background: rgba(237, 233, 134, 0.6);
+    color: inherit;
+    border-radius: 2px;
+    padding: 0.05em 0.25em;
+  }
+
+  .article-underline {
+    text-decoration: underline;
+    text-decoration-color: #f2619c;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+  }
+}

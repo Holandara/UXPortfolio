@@ -80,7 +80,7 @@ export class SanityService {
       "coverImage": { "url": coverImage.asset->url, "alt": coverImage.alt, "caption": coverImage.caption },
       body[] {
         ...,
-        _type == "articleImage" => { ..., "imageUrl": asset->url },
+        _type == "articleImage" => { ..., "imageUrl": coalesce(asset.asset->url, asset->url) },
         _type == "divider" => { ..., "dividerStyle": style },
         _type == "pullQuote" => { ..., text, author, source }
       }
